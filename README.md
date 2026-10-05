@@ -113,7 +113,7 @@ pnpm run preview
 - `pnpm run lint` / `pnpm run lint:fix` — ESLint (zero warnings)
 - `pnpm run format` / `pnpm run format:check` — Prettier
 - `pnpm run test` / `pnpm run test:watch` — Vitest
-- `pnpm run check` — everything CI runs (lint, typecheck, test, build)
+- `pnpm run check` — everything CI runs (format check, lint, typecheck, test, build)
 
 ## Repository structure
 
