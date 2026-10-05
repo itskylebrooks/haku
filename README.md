@@ -87,8 +87,8 @@ If I ever add sync, it will be clearly documented and **opt-in**.
 
 ### Requirements
 
-- Node.js (LTS or newer)
-- pnpm
+- Node.js 24 or newer (see `.node-version`)
+- pnpm 10 (version pinned in `package.json`)
 
 ### Install & run
 
@@ -109,6 +109,11 @@ pnpm run preview
 - `pnpm run dev` — start dev server
 - `pnpm run build` — production build
 - `pnpm run preview` — preview built app
+- `pnpm run typecheck` — type check with `tsc`
+- `pnpm run lint` / `pnpm run lint:fix` — ESLint (zero warnings)
+- `pnpm run format` / `pnpm run format:check` — Prettier
+- `pnpm run test` / `pnpm run test:watch` — Vitest
+- `pnpm run check` — everything CI runs (lint, typecheck, test, build)
 
 ## Repository structure
 
