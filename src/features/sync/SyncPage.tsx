@@ -36,15 +36,17 @@ export default function SyncPage() {
         <section>
           <h2 className="text-xl font-semibold text-[var(--color-text-primary)]">Sync</h2>
           <p className="mt-3 text-sm leading-relaxed text-[var(--color-text-subtle)]">
-            Sync is an optional feature planned for Haku. It is designed for people who use Haku
-            on multiple devices and want their activities and preferences to stay in sync
+            Sync is an optional feature planned for Haku. It is designed for people who use Haku on
+            multiple devices and want their activities and preferences to stay in sync
             automatically.
           </p>
         </section>
 
         {sections.map((section) => (
           <section key={section.title}>
-            <h3 className="text-base font-semibold text-[var(--color-text-primary)]">{section.title}</h3>
+            <h3 className="text-base font-semibold text-[var(--color-text-primary)]">
+              {section.title}
+            </h3>
             <p className="mt-2 text-sm leading-relaxed text-[var(--color-text-subtle)]">
               {section.body}
             </p>

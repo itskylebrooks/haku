@@ -1,6 +1,12 @@
 import { useSmartSticky } from '@/shared/hooks/useSmartSticky';
 import type { Bucket } from '@/shared/types/activity';
-import { AnimatePresence, LayoutGroup, motion, type Transition, useReducedMotion } from 'framer-motion';
+import {
+  AnimatePresence,
+  LayoutGroup,
+  motion,
+  type Transition,
+  useReducedMotion,
+} from 'framer-motion';
 import { Circle, Grid2x2, Plus, Square } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 
@@ -53,7 +59,12 @@ const MobileTabBar = ({ activeTab, onTabChange, onAdd, stickyKey }: MobileTabBar
       style={{ bottom: '1rem' }}
       aria-label="Main navigation"
     >
-      <motion.div className="w-max" initial={false} animate={{ y: isCompact ? 4 : -4 }} transition={springExpand}>
+      <motion.div
+        className="w-max"
+        initial={false}
+        animate={{ y: isCompact ? 4 : -4 }}
+        transition={springExpand}
+      >
         <LayoutGroup id="mobile-tab-bar">
           <motion.div
             className="relative inline-flex items-center rounded-full border border-[var(--color-border)] mobile-tab-bar"
@@ -94,7 +105,7 @@ const MobileTabBar = ({ activeTab, onTabChange, onAdd, stickyKey }: MobileTabBar
                       paddingRight: 6,
                     }}
                     transition={springExpand}
-                    >
+                  >
                     <AnimatePresence initial={false}>
                       {isActive && (
                         <motion.span

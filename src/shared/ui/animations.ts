@@ -32,7 +32,9 @@ export const PAGE_ENTER_TRANSITION: Transition = {
   duration: 0.22,
 };
 
-export const createPageMotion = (prefersReducedMotion: boolean | null): {
+export const createPageMotion = (
+  prefersReducedMotion: boolean | null,
+): {
   initial?: TargetAndTransition;
   animate?: TargetAndTransition;
   transition?: Transition;

@@ -13,8 +13,7 @@ export type NewActivityInput = {
 };
 
 export type ActivityDestination =
-  | { bucket: 'scheduled'; date: string }
-  | { bucket: 'inbox' | 'later' };
+  { bucket: 'scheduled'; date: string } | { bucket: 'inbox' | 'later' };
 
 export interface MoveActivityInput {
   activityId: string;
