@@ -1324,6 +1324,9 @@ const WeekPage = ({ activeDate, weekStart, onResetToday, direction = 0 }: WeekPa
                 <div className="grid grid-cols-6 gap-0">
                   {topWeekDates.map((date) => renderDesktopDayColumn(date, desktopMaxDividerCount))}
                 </div>
+                {/* False positives: renderBucketColumn writes refs only in a ref callback and
+                    does not modify the activities. */}
+                {/* eslint-disable react-hooks/refs, react-hooks/immutability */}
                 {extraDate && (
                   <div className="mt-10 grid grid-cols-6 gap-0">
                     <div>
@@ -1374,6 +1377,7 @@ const WeekPage = ({ activeDate, weekStart, onResetToday, direction = 0 }: WeekPa
                     <div>{renderDesktopDayColumn(extraDate, 5)}</div>
                   </div>
                 )}
+                {/* eslint-enable react-hooks/refs, react-hooks/immutability */}
               </div>
             </div>
           )}
