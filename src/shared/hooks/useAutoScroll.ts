@@ -36,36 +36,38 @@ export const useAutoScroll = ({ scrollContainer, onScrolling }: AutoScrollConfig
 
   // Animation loop using rAF for smooth 60fps scrolling
   const scrollLoopRef = useRef<(() => void) | undefined>(undefined);
-  scrollLoopRef.current = () => {
-    const container = scrollContainerRef.current ?? window;
-    const isWindow = !container || container === window;
-    const direction = scrollDirectionRef.current;
+  useEffect(() => {
+    scrollLoopRef.current = () => {
+      const container = scrollContainerRef.current ?? window;
+      const isWindow = !container || container === window;
+      const direction = scrollDirectionRef.current;
 
-    if (!direction) {
-      rafIdRef.current = null;
-      return;
-    }
+      if (!direction) {
+        rafIdRef.current = null;
+        return;
+      }
 
-    const speed = direction === 'up' ? -SCROLL_SPEED : SCROLL_SPEED;
+      const speed = direction === 'up' ? -SCROLL_SPEED : SCROLL_SPEED;
 
-    if (isWindow) {
-      window.scrollBy(0, speed);
-    } else {
-      const elem = container as HTMLElement;
-      // eslint-disable-next-line react-hooks/immutability
-      elem.scrollTop += speed;
-    }
+      if (isWindow) {
+        window.scrollBy(0, speed);
+      } else {
+        const elem = container as HTMLElement;
 
-    // Call onScrolling callback periodically to allow rect refresh
-    const now = Date.now();
-    if (now - lastRefreshTimeRef.current > RECT_REFRESH_INTERVAL) {
-      lastRefreshTimeRef.current = now;
-      onScrollingRef.current?.();
-    }
+        elem.scrollTop += speed;
+      }
 
-    // Continue the loop
-    rafIdRef.current = requestAnimationFrame(() => scrollLoopRef.current?.());
-  };
+      // Call onScrolling callback periodically to allow rect refresh
+      const now = Date.now();
+      if (now - lastRefreshTimeRef.current > RECT_REFRESH_INTERVAL) {
+        lastRefreshTimeRef.current = now;
+        onScrollingRef.current?.();
+      }
+
+      // Continue the loop
+      rafIdRef.current = requestAnimationFrame(() => scrollLoopRef.current?.());
+    };
+  }, []);
 
   const scrollLoop = useCallback(() => scrollLoopRef.current?.(), []);
 
